@@ -1,0 +1,312 @@
+/*
+ * QR Trocado — design tokens (docs/DESIGN.md).
+ * Identidade: balcão de bar brasileiro — madeira quente, verde
+ * garrafa, amarelo mostarda, letreiro pintado à mão reinterpretado
+ * (Caveat) sobre tipografia de cartaz (Archivo). Nunca paleta
+ * Armadaine. Contraste WCAG AA conferido nos pares texto/fundo.
+ */
+:root {
+  --madeira-900: #2a180c;
+  --madeira-800: #3b2416;
+  --madeira-600: #5c3a21;
+  --madeira-400: #8a5a33;
+  --garrafa-900: #0d3320;
+  --garrafa-700: #14532d;
+  --garrafa-500: #1b6b4a;
+  --mostarda-500: #e3a008;
+  --mostarda-300: #f2c230;
+  --papel: #fff6e3;
+  --papel-escuro: #f3e3c2;
+  --tinta: #2a1a0e;
+  --pimenta: #b3352b;
+  --pimenta-escuro: #8c2620;
+  --raio: 14px;
+  --sombra: 0 10px 28px rgb(20 10 4 / 0.45);
+  --fonte: 'Archivo Variable', system-ui, sans-serif;
+  --fonte-mao: 'Caveat Variable', cursive;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--fonte);
+  color: var(--papel);
+  background:
+    repeating-linear-gradient(90deg, rgb(0 0 0 / 0.16) 0 2px, transparent 2px 118px),
+    linear-gradient(180deg, var(--madeira-800), var(--madeira-900) 70%);
+  min-height: 100vh;
+}
+
+button { font-family: inherit; cursor: pointer; }
+button:focus-visible, a:focus-visible {
+  outline: 3px solid var(--mostarda-300);
+  outline-offset: 2px;
+}
+
+.pagina { max-width: 1180px; margin: 0 auto; padding: 20px 18px 48px; }
+
+/* Letreiro pintado à mão sobre tábua verde-garrafa */
+.letreiro {
+  background: linear-gradient(180deg, var(--garrafa-500), var(--garrafa-700));
+  border: 4px solid var(--madeira-600);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra), inset 0 0 0 2px rgb(255 246 227 / 0.25);
+  padding: 18px 24px 14px;
+  text-align: center;
+}
+.letreiro .loja {
+  font-family: var(--fonte-mao);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--mostarda-300);
+  margin: 0;
+}
+.letreiro h1 {
+  margin: 2px 0 4px;
+  font-size: clamp(1.5rem, 4vw, 2.4rem);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.letreiro p { margin: 0 auto; max-width: 720px; color: var(--papel); }
+.selo-simulacao {
+  display: inline-block;
+  margin-top: 10px;
+  background: var(--mostarda-500);
+  color: var(--tinta);
+  font-weight: 800;
+  font-size: 0.8rem;
+  padding: 4px 12px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.abas { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; }
+.abas [role='tab'] {
+  background: var(--madeira-600);
+  color: var(--papel);
+  border: 2px solid var(--madeira-400);
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-weight: 700;
+}
+.abas [role='tab'][aria-selected='true'] {
+  background: var(--mostarda-500);
+  color: var(--tinta);
+  border-color: var(--mostarda-300);
+}
+
+.cartao {
+  background: var(--papel);
+  color: var(--tinta);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: 22px;
+}
+.cartao h2 { margin-top: 0; }
+
+.niveis { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.nivel {
+  text-align: left;
+  background: var(--papel-escuro);
+  border: 3px solid var(--madeira-400);
+  border-radius: var(--raio);
+  padding: 16px;
+  color: var(--tinta);
+}
+.nivel:hover { border-color: var(--garrafa-500); }
+.nivel .nome { font-family: var(--fonte-mao); font-size: 1.7rem; font-weight: 700; color: var(--garrafa-700); }
+.nivel .meta { font-weight: 800; color: var(--madeira-600); font-size: 0.85rem; text-transform: uppercase; }
+
+.palco { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 18px; align-items: start; }
+@media (max-width: 860px) { .palco { grid-template-columns: minmax(0, 1fr); } }
+
+.balcao {
+  background:
+    repeating-linear-gradient(0deg, rgb(0 0 0 / 0.12) 0 2px, transparent 2px 64px),
+    linear-gradient(180deg, var(--madeira-600), var(--madeira-800));
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: 20px;
+}
+.cena-topo { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; }
+.pedido { font-size: 1.05rem; }
+.pedido strong { color: var(--mostarda-300); }
+.relogio { font-variant-numeric: tabular-nums; font-weight: 900; font-size: 1.3rem; }
+.relogio.urgente { color: var(--mostarda-300); }
+.barra-fila { height: 10px; background: rgb(0 0 0 / 0.4); border-radius: 999px; overflow: hidden; margin: 10px 0 16px; }
+.barra-fila > div { height: 100%; background: var(--mostarda-500); transition: width 0.25s linear; }
+
+.cena-meio { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 18px; align-items: start; }
+@media (max-width: 640px) { .cena-meio { grid-template-columns: minmax(0, 1fr); } }
+
+/* Placa do QR na parede do balcão */
+.placa {
+  position: relative;
+  background: var(--papel);
+  color: var(--tinta);
+  border-radius: 10px;
+  padding: 16px 16px 12px;
+  text-align: center;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.4);
+  max-width: 340px;
+  margin: 0 auto;
+  width: 100%;
+}
+.placa .pague { font-family: var(--fonte-mao); font-size: 1.6rem; font-weight: 700; color: var(--garrafa-700); margin: 0; }
+.placa .recebedor-placa { font-weight: 800; letter-spacing: 0.03em; margin: 2px 0 10px; }
+.placa .aviso-qr { font-size: 0.72rem; color: var(--madeira-600); margin: 8px 0 0; }
+.qr-moldura { position: relative; display: inline-block; padding: 10px; background: #fff; border: 2px solid var(--papel-escuro); }
+.qr-moldura svg { display: block; width: min(200px, 56vw); height: auto; }
+.qr-torto { transform: rotate(-4deg); }
+.qr-brilho::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / 0.75) 48%, transparent 62%);
+  pointer-events: none;
+}
+.qr-sombra { box-shadow: 10px 12px 0 -2px rgb(42 26 14 / 0.55); }
+.borda-levantada {
+  position: absolute; right: -2px; bottom: -2px;
+  width: 44px; height: 44px;
+  background: linear-gradient(315deg, var(--papel-escuro) 0 48%, rgb(0 0 0 / 0.35) 50%, transparent 52%);
+  border-radius: 0 0 6px 0;
+  pointer-events: none;
+}
+.lacre {
+  position: absolute; inset: 4px;
+  border: 3px dashed rgb(27 107 74 / 0.55);
+  border-radius: 8px;
+  pointer-events: none;
+}
+.lacre-rompido { border-style: solid; border-color: rgb(179 53 43 / 0.8); clip-path: polygon(0 0, 62% 0, 58% 18%, 100% 12%, 100% 100%, 0 100%); }
+.distracao { text-align: center; color: var(--papel-escuro); font-style: italic; margin: 12px 0 0; }
+
+/* Celular do cliente */
+.celular {
+  background: var(--madeira-900);
+  border: 3px solid var(--madeira-400);
+  border-radius: 26px;
+  padding: 14px;
+  color: var(--papel);
+}
+.celular .tela {
+  background: var(--papel);
+  color: var(--tinta);
+  border-radius: 16px;
+  padding: 16px 14px;
+  min-height: 190px;
+}
+.celular .banco { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--garrafa-700); }
+.celular .quem { font-size: 0.85rem; color: var(--madeira-600); margin: 12px 0 2px; }
+.celular .recebedor-tela { font-weight: 900; font-size: 1.08rem; margin: 0; overflow-wrap: anywhere; }
+.celular .valor-tela { font-size: 1.7rem; font-weight: 900; margin: 10px 0 2px; font-variant-numeric: tabular-nums; }
+.celular .legenda { font-size: 0.78rem; color: var(--madeira-600); margin: 0; }
+
+.acoes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+.botao {
+  border: none;
+  border-radius: var(--raio);
+  padding: 16px 12px;
+  font-size: 1.05rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.botao small { display: block; font-size: 0.75rem; font-weight: 700; text-transform: none; letter-spacing: 0; margin-top: 2px; }
+.botao-aprovar { background: var(--garrafa-500); color: #fff; }
+.botao-aprovar:hover { background: var(--garrafa-700); }
+.botao-bloquear { background: var(--pimenta); color: #fff; }
+.botao-bloquear:hover { background: var(--pimenta-escuro); }
+.botao:disabled { opacity: 0.55; cursor: not-allowed; }
+.botao-secundario {
+  background: var(--mostarda-500); color: var(--tinta);
+  border: none; border-radius: var(--raio);
+  padding: 12px 20px; font-weight: 900;
+}
+.botao-fantasma {
+  background: transparent; color: var(--papel);
+  border: 2px solid var(--madeira-400); border-radius: var(--raio);
+  padding: 8px 14px; font-weight: 700;
+}
+
+.placar { position: sticky; top: 16px; }
+.placar .linha { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px dashed var(--papel-escuro); font-variant-numeric: tabular-nums; }
+.placar .linha:last-child { border-bottom: none; }
+.placar .rotulo { color: var(--madeira-600); font-weight: 700; }
+.negativo { color: var(--pimenta-escuro); font-weight: 900; }
+.positivo { color: var(--garrafa-700); font-weight: 900; }
+
+.retorno { margin-top: 16px; border-radius: var(--raio); padding: 16px; }
+.retorno-acerto { background: var(--garrafa-700); color: var(--papel); }
+.retorno-erro { background: var(--pimenta-escuro); color: #fff; }
+.retorno h3 { margin: 0 0 6px; }
+.retorno p { margin: 0 0 12px; }
+
+.fechamento .nota {
+  font-family: var(--fonte-mao);
+  font-size: 4.5rem; line-height: 1;
+  color: var(--garrafa-700);
+  margin: 0;
+}
+.ritual { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+.ritual article { background: var(--papel-escuro); border-radius: var(--raio); padding: 16px; }
+.ritual h3 { margin: 0 0 6px; color: var(--garrafa-700); }
+.ritual .numero {
+  display: inline-grid; place-items: center;
+  width: 30px; height: 30px; border-radius: 50%;
+  background: var(--mostarda-500); color: var(--tinta);
+  font-weight: 900; margin-bottom: 8px;
+}
+
+table.recordes { width: 100%; border-collapse: collapse; }
+table.recordes th, table.recordes td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--papel-escuro); }
+.vazio { color: var(--madeira-600); font-style: italic; }
+.rodape { margin-top: 26px; color: var(--papel-escuro); font-size: 0.9rem; text-align: center; }
+.pausa-camada {
+  margin-top: 16px; background: var(--madeira-900);
+  border: 2px dashed var(--mostarda-500); border-radius: var(--raio);
+  padding: 18px; text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+  .qr-torto { transform: rotate(-4deg); }
+}
+
+/* Fontes auto-hospedadas (subconjuntos latinos importados no main.tsx) */
+@font-face {
+  font-family: 'Archivo Variable';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Archivo Variable';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/archivo/files/archivo-latin-ext-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Caveat Variable';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('@fontsource-variable/caveat/files/caveat-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Caveat Variable';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('@fontsource-variable/caveat/files/caveat-latin-ext-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}

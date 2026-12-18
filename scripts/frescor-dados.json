@@ -1,0 +1,14 @@
+{
+ "itens": [
+  {
+   "nome": "alerta Febraban QR Pix falso colado (outubro de 2026)",
+   "atualizado_em": "2026-12-18",
+   "validadeDias": 180,
+   "fonte": "Febraban, outubro de 2026",
+   "contemEm": {
+    "arquivo": "src/lib/engine.ts",
+    "trecho": "Febraban"
+   }
+  }
+ ]
+}
