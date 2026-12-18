@@ -101,6 +101,23 @@ try {
     page.on('pageerror', (e) => mensagens.push(`pageerror: ${e}`));
     await page.goto(url, { waitUntil: 'load', timeout: 30000 });
     await page.waitForTimeout(800);
+    // Regressão 18/12/2026 (auditoria especializada AUD-02): os spans do
+    // cartão de nível eram inline e colavam meta/nome/descrição um no
+    // outro nos 3 viewports, sem o gate ver (ele só fotografava o jogo).
+    // Asserção geométrica: linhas empilhadas, sem sobreposição vertical.
+    const colisoes = await page.evaluate(() => {
+      const problemas = [];
+      for (const cartao of document.querySelectorAll('.nivel')) {
+        const linhas = [...cartao.querySelectorAll(':scope > span')].map((s) => s.getBoundingClientRect());
+        for (let i = 1; i < linhas.length; i++) {
+          if (linhas[i].top < linhas[i - 1].bottom - 1) {
+            problemas.push(`linha ${i} sobrepõe a anterior (${Math.round(linhas[i - 1].bottom - linhas[i].top)}px)`);
+          }
+        }
+      }
+      return problemas;
+    });
+    if (colisoes.length) { console.error(`FALHOU ${vp.nome}: colisão no cartão de nível: ${colisoes.join(' | ')}`); falhas++; }
     // Estado jogando também entra no gate (conversa dentro do aparelho).
     await page.getByRole('button', { name: /Nível 1/ }).click();
     await page.waitForTimeout(400);

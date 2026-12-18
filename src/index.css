@@ -118,7 +118,11 @@ button:focus-visible, a:focus-visible {
   color: var(--tinta);
 }
 .nivel:hover { border-color: var(--garrafa-500); }
-.nivel .nome { font-family: var(--fonte-mao); font-size: 1.7rem; font-weight: 700; color: var(--garrafa-700); }
+/* Cada linha do cartão em bloco próprio: span inline colava meta, nome
+   manuscrito e descrição um no outro (colisão vista na auditoria
+   especializada de 18/12/2026 nos 3 viewports). */
+.nivel > span { display: block; }
+.nivel .nome { font-family: var(--fonte-mao); font-size: 1.7rem; font-weight: 700; color: var(--garrafa-700); margin: 2px 0 4px; line-height: 1.15; }
 .nivel .meta { font-weight: 800; color: var(--madeira-600); font-size: 0.85rem; text-transform: uppercase; }
 
 .palco { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 18px; align-items: start; }
