@@ -1,5 +1,17 @@
 # Changelog — QR Trocado
 
+## 1.0.1 — 18/12/2026
+
+- Registro de especialistas realinhado ao ROSTER ESP-01–21 (parecer
+  ESP-01–07 da rotação 06:15): o nascimento registrava ESP-01 como
+  "Engenharia de software" e ESP-06 como "Acessibilidade", então
+  produto e dados nunca tinham parecer próprio. Vereditos
+  verdadeiros preservados e remapeados; ESP-01 (produto) e ESP-06
+  (dados/BI, N/A justificado) registram o parecer real, e ESP-07
+  registra NÃO PASSA de PWA (sem manifest/service worker) aguardando
+  decisão — sem aprovação inventada. Só documentação; nenhum código
+  do jogo mudou.
+
 ## 1.0.0 — 18/12/2026
 
 Nascimento completo (lote GitHub de 18/12/2026, aprovado em 16/12/2026):
