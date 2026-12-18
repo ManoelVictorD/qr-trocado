@@ -24,6 +24,40 @@ describe('QR Trocado — interface', () => {
     expect(screen.queryByRole('status', { name: 'Carregando o balcão' })).not.toBeInTheDocument();
   });
 
+  it('carregando tem teto: fonte travada não prende o jogador', async () => {
+    const original = Object.getOwnPropertyDescriptor(document, 'fonts');
+    Object.defineProperty(document, 'fonts', {
+      configurable: true,
+      value: { ready: new Promise(() => {}) },
+    });
+    vi.useFakeTimers();
+    try {
+      render(<App />);
+      expect(screen.getByRole('status', { name: 'Carregando o balcão' })).toBeInTheDocument();
+      act(() => { vi.advanceTimersByTime(1500); });
+      expect(screen.queryByRole('status', { name: 'Carregando o balcão' })).not.toBeInTheDocument();
+      expect(screen.getByRole('button', { name: /Nível 1/ })).toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+      if (original) Object.defineProperty(document, 'fonts', original);
+      else Reflect.deleteProperty(document, 'fonts');
+    }
+  });
+
+  it('carregando sem FontFaceSet resolve e desmontar no meio não quebra', async () => {
+    const original = Object.getOwnPropertyDescriptor(document, 'fonts');
+    Object.defineProperty(document, 'fonts', { configurable: true, value: undefined });
+    try {
+      const { unmount } = render(<App />);
+      unmount(); // cleanup com carregando pendente: vivo=false
+      await renderPronto();
+      expect(screen.getByRole('button', { name: /Nível 1/ })).toBeInTheDocument();
+    } finally {
+      if (original) Object.defineProperty(document, 'fonts', original);
+      else Reflect.deleteProperty(document, 'fonts');
+    }
+  });
+
   it('abre no letreiro com escolha de turno e selo de simulação', async () => {
     await renderPronto();
     expect(screen.getByRole('heading', { name: 'QR Trocado' })).toBeInTheDocument();

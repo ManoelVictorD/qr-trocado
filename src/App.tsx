@@ -97,7 +97,7 @@ export default function App() {
     let vivo = true;
     const fontes = document.fonts?.ready ?? Promise.resolve();
     void fontes.then(() => { if (vivo) setCarregando(false); });
-    const teto = window.setTimeout(() => { if (vivo) setCarregando(false); }, 1500);
+    const teto = window.setTimeout(() => setCarregando(false), 1500);
     return () => { vivo = false; window.clearTimeout(teto); };
   }, []);
 
@@ -201,7 +201,9 @@ export default function App() {
         </section>
       )}
 
-      {!carregando && aba === 'jogar' && fase === 'inicio' && (
+      {!carregando && (
+        <>
+      {aba === 'jogar' && fase === 'inicio' && (
         <section className="cartao" aria-labelledby="escolha-turno">
           <h2 id="escolha-turno">Escolha o turno</h2>
           <p>
@@ -221,7 +223,7 @@ export default function App() {
         </section>
       )}
 
-      {!carregando && aba === 'jogar' && fase !== 'inicio' && fase !== 'fim' && cena && (
+      {aba === 'jogar' && fase !== 'inicio' && fase !== 'fim' && cena && (
         <div className="palco">
           <section className="balcao" aria-label="Cena do balcão">
             <div className="cena-topo">
@@ -323,7 +325,7 @@ export default function App() {
         </div>
       )}
 
-      {!carregando && aba === 'jogar' && fase === 'fim' && (
+      {aba === 'jogar' && fase === 'fim' && (
         <section className="cartao fechamento" aria-labelledby="fechamento">
           <p className="nota" aria-label={`Nota ${resumo.nota}`}>{resumo.nota}</p>
           <h2 id="fechamento">{resumo.titulo}</h2>
@@ -358,7 +360,7 @@ export default function App() {
         </section>
       )}
 
-      {!carregando && aba === 'ritual' && (
+      {aba === 'ritual' && (
         <section className="cartao" aria-labelledby="ritual-titulo">
           <h2 id="ritual-titulo">Ritual de abertura da loja</h2>
           <p>
@@ -383,7 +385,7 @@ export default function App() {
         </section>
       )}
 
-      {!carregando && aba === 'recordes' && (
+      {aba === 'recordes' && (
         <section className="cartao" aria-labelledby="recordes-titulo">
           <h2 id="recordes-titulo">Recordes neste aparelho</h2>
           {recordes.length === 0 ? (
@@ -418,7 +420,7 @@ export default function App() {
         </section>
       )}
 
-      {!carregando && aba === 'regras' && (
+      {aba === 'regras' && (
         <section className="cartao" aria-labelledby="regras-titulo">
           <h2 id="regras-titulo">Regras e fontes</h2>
           <p><strong>Fonte do alerta:</strong> {FONTE_ALERTA}</p>
@@ -444,6 +446,8 @@ export default function App() {
         </section>
       )}
 
+        </>
+      )}
       </main>
       <footer className="rodape">
         QR Trocado — treino gratuito de inspeção do balcão. Confira o recebedor, teste o pagamento,
