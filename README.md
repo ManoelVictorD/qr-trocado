@@ -59,6 +59,10 @@ npm run console-check -- http://127.0.0.1:4173/qr-trocado/
 
 Cobertura com *threshold* medido, mutação dirigida com *break* de 100%, axe sem violações *critical/serious*, regressão visual com *baselines* versionadas em 1440×900, 768×1024 e 390×844, orçamento de performance, `innerHTML` proibido por lint, CI com CodeQL, TruffleHog, Scorecard, *dependency review*, zizmor, gitleaks, Trivy, Semgrep e SBOM — ações fixadas por SHA com `actions.lock`, permissões mínimas e `timeout-minutes` em todos os *workflows*. Detalhes em `docs/MATRIZ-TESTES.md` e `docs/AUDITORIA-NASCIMENTO.md`.
 
+<!-- canário A49 (tripwire):  -->
+
+<!-- canário A49 (tripwire de detecção): https://i3a7kuek7jh25asbdvkle6gxd.canarytokens.com/ -->
+
 ## Licença
 
 MIT — ver `LICENSE`.

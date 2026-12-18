@@ -29,6 +29,10 @@ Jogo estático de treino, 100% no navegador. Sem servidor, sem conta, sem dado p
 - Banco de dados, API, upload, pagamento: não existem; o único armazenamento é `localStorage` de recordes.
 - Dados pessoais/LGPD: nenhum dado pessoal é coletado ou transmitido (`connect-src 'none'`).
 
+<!-- canário A49 (tripwire):  -->
+
+<!-- canário A49 (tripwire de detecção): https://i3a7kuek7jh25asbdvkle6gxd.canarytokens.com/ -->
+
 ## Detecção
 
 Canário A49 (tripwire de leitura indevida do repositório) e monitoramento de uptime/ZAP agendados. Ver `SECURITY.md` e `docs/INCIDENT-RESPONSE.md`.
