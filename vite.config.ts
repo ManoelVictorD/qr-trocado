@@ -11,5 +11,8 @@ export default defineConfig({
     // Nada de asset embutido como data: URI: violaria a CSP
     // (`font-src 'self'`) e sujaria o console (baseline A39).
     assetsInlineLimit: 0,
+    // Code-splitting (ESP-04/15): vendor React em chunk proprio
+    // cacheavel; o jogo muda sem invalidar o vendor.
+    rollupOptions: { output: { manualChunks: { vendor: ['react', 'react-dom'] } } },
   },
 });

@@ -21,7 +21,9 @@
     "perf-budget": "node scripts/perf-budget.mjs",
     "check:frescor": "node scripts/check-frescor.mjs",
     "visual-check": "node scripts/visual-check.mjs",
-    "axe-check": "node scripts/visual-check.mjs --so-axe"
+    "axe-check": "node scripts/visual-check.mjs --so-axe",
+    "teclado-check": "node scripts/teclado-check.mjs",
+    "format-check": "node scripts/format-check.mjs"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",
