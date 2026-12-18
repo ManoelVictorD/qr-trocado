@@ -67,6 +67,10 @@ export default function App() {
   const [segundos, setSegundos] = useState(0);
   const [recordes, setRecordes] = useState<Recorde[]>(() => carregarRecordes());
   const [turnos, setTurnos] = useState(0);
+  // Estado carregando real: o balcão só aparece com as fontes
+  // auto-hospedadas prontas (sem troca de fonte deslocando o layout);
+  // teto de 1,5s para nunca prender o jogador no skeleton.
+  const [carregando, setCarregando] = useState(true);
   const gravado = useRef(false);
 
   const nivel = buscarNivel(nivelId);
@@ -88,6 +92,14 @@ export default function App() {
     },
     [cena, fase, segundos],
   );
+
+  useEffect(() => {
+    let vivo = true;
+    const fontes = document.fonts?.ready ?? Promise.resolve();
+    void fontes.then(() => { if (vivo) setCarregando(false); });
+    const teto = window.setTimeout(() => { if (vivo) setCarregando(false); }, 1500);
+    return () => { vivo = false; window.clearTimeout(teto); };
+  }, []);
 
   useEffect(() => {
     if (fase !== 'jogando') return;
@@ -162,7 +174,7 @@ export default function App() {
         <span className="selo-simulacao">Simulação de treino — nenhum QR aqui pode ser pago</span>
       </header>
 
-      <main>
+      <main aria-busy={carregando}>
       <nav className="abas" role="tablist" aria-label="Seções do jogo">
         {ABAS.map(({ id, rotulo }) => (
           <button
@@ -176,7 +188,20 @@ export default function App() {
         ))}
       </nav>
 
-      {aba === 'jogar' && fase === 'inicio' && (
+      {carregando && (
+        <section className="cartao carregando" role="status" aria-label="Carregando o balcão">
+          <p className="carregando-texto">Carregando o balcão…</p>
+          <div className="skeleton skeleton-titulo" aria-hidden="true" />
+          <div className="skeleton skeleton-linha" aria-hidden="true" />
+          <div className="skeleton-niveis" aria-hidden="true">
+            <div className="skeleton skeleton-nivel" />
+            <div className="skeleton skeleton-nivel" />
+            <div className="skeleton skeleton-nivel" />
+          </div>
+        </section>
+      )}
+
+      {!carregando && aba === 'jogar' && fase === 'inicio' && (
         <section className="cartao" aria-labelledby="escolha-turno">
           <h2 id="escolha-turno">Escolha o turno</h2>
           <p>
@@ -196,7 +221,7 @@ export default function App() {
         </section>
       )}
 
-      {aba === 'jogar' && fase !== 'inicio' && fase !== 'fim' && cena && (
+      {!carregando && aba === 'jogar' && fase !== 'inicio' && fase !== 'fim' && cena && (
         <div className="palco">
           <section className="balcao" aria-label="Cena do balcão">
             <div className="cena-topo">
@@ -298,7 +323,7 @@ export default function App() {
         </div>
       )}
 
-      {aba === 'jogar' && fase === 'fim' && (
+      {!carregando && aba === 'jogar' && fase === 'fim' && (
         <section className="cartao fechamento" aria-labelledby="fechamento">
           <p className="nota" aria-label={`Nota ${resumo.nota}`}>{resumo.nota}</p>
           <h2 id="fechamento">{resumo.titulo}</h2>
@@ -333,7 +358,7 @@ export default function App() {
         </section>
       )}
 
-      {aba === 'ritual' && (
+      {!carregando && aba === 'ritual' && (
         <section className="cartao" aria-labelledby="ritual-titulo">
           <h2 id="ritual-titulo">Ritual de abertura da loja</h2>
           <p>
@@ -358,7 +383,7 @@ export default function App() {
         </section>
       )}
 
-      {aba === 'recordes' && (
+      {!carregando && aba === 'recordes' && (
         <section className="cartao" aria-labelledby="recordes-titulo">
           <h2 id="recordes-titulo">Recordes neste aparelho</h2>
           {recordes.length === 0 ? (
@@ -393,7 +418,7 @@ export default function App() {
         </section>
       )}
 
-      {aba === 'regras' && (
+      {!carregando && aba === 'regras' && (
         <section className="cartao" aria-labelledby="regras-titulo">
           <h2 id="regras-titulo">Regras e fontes</h2>
           <p><strong>Fonte do alerta:</strong> {FONTE_ALERTA}</p>

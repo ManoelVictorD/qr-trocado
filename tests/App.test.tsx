@@ -7,9 +7,25 @@ beforeEach(() => {
   window.localStorage.clear();
 });
 
+// O app abre no estado carregando (skeleton) até as fontes ficarem
+// prontas; espera o balcão aparecer antes de interagir.
+async function renderPronto() {
+  render(<App />);
+  await screen.findByRole('button', { name: /Nível 1/ });
+}
+
 describe('QR Trocado — interface', () => {
-  it('abre no letreiro com escolha de turno e selo de simulação', () => {
+  it('estado carregando: skeleton sem layout shift até as fontes prontas', async () => {
     render(<App />);
+    const carregando = screen.getByRole('status', { name: 'Carregando o balcão' });
+    expect(carregando).toHaveTextContent('Carregando o balcão…');
+    expect(carregando.querySelectorAll('.skeleton').length).toBeGreaterThan(0);
+    await screen.findByRole('button', { name: /Nível 1/ });
+    expect(screen.queryByRole('status', { name: 'Carregando o balcão' })).not.toBeInTheDocument();
+  });
+
+  it('abre no letreiro com escolha de turno e selo de simulação', async () => {
+    await renderPronto();
     expect(screen.getByRole('heading', { name: 'QR Trocado' })).toBeInTheDocument();
     expect(screen.getByText(/nenhum QR aqui pode ser pago/)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Nível 1/ })).toBeInTheDocument();
@@ -18,7 +34,7 @@ describe('QR Trocado — interface', () => {
 
   it('joga o nível 1 inteiro até o fechamento e grava recorde', async () => {
     const user = userEvent.setup();
-    render(<App />);
+    await renderPronto();
     await user.click(screen.getByRole('button', { name: /Nível 1/ }));
     expect(screen.getByText(/Caixa do turno/)).toBeInTheDocument();
     expect(screen.getByText(/Você está pagando para/)).toBeInTheDocument();
@@ -46,7 +62,7 @@ describe('QR Trocado — interface', () => {
 
   it('aprovar também avança e mostra retorno', async () => {
     const user = userEvent.setup();
-    render(<App />);
+    await renderPronto();
     await user.click(screen.getByRole('button', { name: /Nível 2/ }));
     await user.click(screen.getByRole('button', { name: /Aprovar pagamento/ }));
     expect(screen.getByRole('status')).toBeInTheDocument();
@@ -56,7 +72,7 @@ describe('QR Trocado — interface', () => {
 
   it('teclado: A aprova, B bloqueia, P pausa e retoma', async () => {
     const user = userEvent.setup();
-    render(<App />);
+    await renderPronto();
     await user.click(screen.getByRole('button', { name: /Nível 1/ }));
     await user.keyboard('p');
     expect(screen.getByText('Turno pausado')).toBeInTheDocument();
@@ -71,7 +87,7 @@ describe('QR Trocado — interface', () => {
 
   it('botão de pausa e retomada', async () => {
     const user = userEvent.setup();
-    render(<App />);
+    await renderPronto();
     await user.click(screen.getByRole('button', { name: /Nível 3/ }));
     await user.click(screen.getByRole('button', { name: /Pausar o turno/ }));
     expect(screen.getByText('Turno pausado')).toBeInTheDocument();
@@ -79,10 +95,11 @@ describe('QR Trocado — interface', () => {
     expect(screen.getByRole('button', { name: /Aprovar pagamento/ })).toBeInTheDocument();
   });
 
-  it('relógio zera e a fila anda sozinha', () => {
+  it('relógio zera e a fila anda sozinha', async () => {
     vi.useFakeTimers();
     try {
       render(<App />);
+      await act(async () => {}); // resolve o estado carregando
       fireEvent.click(screen.getByRole('button', { name: /Nível 3/ }));
       for (let i = 0; i < 12; i++) act(() => { vi.advanceTimersByTime(1000); });
       expect(screen.getByRole('status')).toBeInTheDocument();
@@ -93,7 +110,7 @@ describe('QR Trocado — interface', () => {
 
   it('abas de ritual, regras e recordes vazios', async () => {
     const user = userEvent.setup();
-    render(<App />);
+    await renderPronto();
     await user.click(screen.getByRole('tab', { name: 'Ritual de abertura' }));
     expect(screen.getByText('Conferir o recebedor')).toBeInTheDocument();
     expect(screen.getByText(/boletim de ocorrência/)).toBeInTheDocument();
@@ -108,7 +125,7 @@ describe('QR Trocado — interface', () => {
 
   it('fechamento permite jogar de novo e trocar de turno', async () => {
     const user = userEvent.setup();
-    render(<App />);
+    await renderPronto();
     await user.click(screen.getByRole('button', { name: /Nível 1/ }));
     for (let i = 0; i < 8; i++) {
       await user.click(screen.getByRole('button', { name: /Aprovar pagamento/ }));

@@ -33,6 +33,17 @@ Jogo estático de treino, 100% no navegador. Sem servidor, sem conta, sem dado p
 
 <!-- canário A49 (tripwire de detecção): https://i3a7kuek7jh25asbdvkle6gxd.canarytokens.com/ -->
 
+## Cobertura por catálogo (A57–A64)
+
+- **A57 catálogo de ameaças:** superfície = jogo estático local sem servidor, conta ou pagamento; únicas entradas são recorde adulterado no `localStorage` e o QR desenhado na tela. Linhas aplicáveis na tabela acima; linhas de servidor/API/banco = N/A por superfície inexistente. Cobertura absoluta não é declarada; gap nomeado vira correção na mesma passada.
+- **A58 ASVS:** L1 aplicável a site estático sem autenticação nem dado sensível em trânsito (CSP, anti-XSS, framing, storage defensivo); L2/L3 (sessão, autorização, transação) = N/A por superfície inexistente.
+- **A59 LLM/agente/MCP:** N/A — sem IA, agente ou MCP; cenas e vereditos são regra determinística auditável (`src/lib/engine.ts`), não modelo.
+- **A60 KEV ∩ inventário:** SBOM no CI + Dependabot, Trivy e `npm audit` cobrem o inventário npm; cruzamento diário com o feed KEV é rotina da conta.
+- **A61 SLSA/proveniência:** sem release binária pública (site estático via Pages a partir do commit); SBOM como artefato do CI. Proveniência de release = N/A enquanto não houver release.
+- **A62 cloud/K8s/IoT/mobile/desktop:** N/A — só web estática no navegador; nenhum app nativo, contêiner ou dispositivo embarcado.
+- **A63 humano:** jogador sob pressão da fila é o tema do treino — selo "nenhum QR aqui pode ser pago", nomes/valores fictícios, nenhum pedido de senha ou dado pelo jogo, contato em `SECURITY.md` e `security.txt`. Engenharia social contra o mantenedor no plano de incidentes.
+- **A64 detecção/resposta exercitada:** `docs/INCIDENT-RESPONSE.md`; uptime e ZAP agendados; canário A49 plantado em 18/12/2026, com trava; sinal de golpe ensinado errado é o cenário exercitado número 1, com frescor da fonte do alerta vigiado semanalmente.
+
 ## Detecção
 
 Canário A49 (tripwire de leitura indevida do repositório) e monitoramento de uptime/ZAP agendados. Ver `SECURITY.md` e `docs/INCIDENT-RESPONSE.md`.

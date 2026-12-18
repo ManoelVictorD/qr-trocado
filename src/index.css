@@ -265,6 +265,21 @@ button:focus-visible, a:focus-visible {
 table.recordes { width: 100%; border-collapse: collapse; }
 table.recordes th, table.recordes td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--papel-escuro); }
 .vazio { color: var(--madeira-600); font-style: italic; }
+/* Estado carregando: skeleton com a mesma caixa do cartão de escolha
+   de turno (min-height reservado), sem deslocar o layout ao trocar. */
+.carregando { min-height: 320px; }
+.carregando-texto { font-weight: 800; color: var(--madeira-600); margin-top: 0; }
+.skeleton {
+  border-radius: var(--raio);
+  background: linear-gradient(100deg, var(--papel-escuro) 40%, #fffdf4 50%, var(--papel-escuro) 60%);
+  background-size: 200% 100%;
+  animation: skeleton-brilho 1.2s ease-in-out infinite;
+}
+.skeleton-titulo { height: 34px; width: min(320px, 70%); margin-bottom: 14px; }
+.skeleton-linha { height: 18px; width: min(640px, 100%); margin-bottom: 20px; }
+.skeleton-niveis { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.skeleton-nivel { height: 132px; }
+@keyframes skeleton-brilho { from { background-position: 120% 0; } to { background-position: -80% 0; } }
 .rodape { margin-top: 26px; color: var(--papel-escuro); font-size: 0.9rem; text-align: center; }
 .pausa-camada {
   margin-top: 16px; background: var(--madeira-900);
