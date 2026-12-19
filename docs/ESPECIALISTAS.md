@@ -35,3 +35,31 @@ nunca pulado.
 | ESP-19 | Release/supply chain | PASSA | Lockfile, cooldown, dependency review, Socket, Scorecard, Actions por SHA + actions.lock (CI) |
 | ESP-20 | Observabilidade/incidente | PASSA | Uptime e ZAP agendados, frescor de dados semanal, mutação semanal (workflows agendados) |
 | ESP-21 | Dados/ML/IA | N/A | Sem modelo/ML/IA própria: superfície inexistente |
+
+## Correção CodeQL js/file-system-race — 2026-12-19 (auditoria recorrente 04:40)
+
+HEAD base auditado (remoto, antes deste commit): `f7fd6b8a4e0d2b226fb58d41e632a70b253f85a9`.
+Alerta CodeQL #6 (`js/file-system-race`, CWE-367) em
+`scripts/format-check.mjs`: checagem `statSync(p)` seguida de leitura
+`readFileSync(p)` pelo caminho. Correção aplicada também a
+`scripts/lint-real.mjs`, mesma classe: abertura única com `openSync(p, 'r')`,
+tipo por `fstatSync(fd)`, leitura `readFileSync(fd, 'utf8')` e fechamento em
+`finally`. Especialistas envolvidos: ESP-11/ESP-12 (a janela TOCTOU some
+porque checagem e leitura passam a ser o mesmo descritor aberto), ESP-14
+(regressão real em `tests/format-check-race.test.ts`, 4 testes executando os scripts em árvore
+temporária limpa, suja e com link simbólico) e ESP-17 (padrão antigo travado
+fora por teste, sem dispensa de alerta e sem enfraquecer gate). Evidência:
+suíte completa 51/51 testes, `format ok: 61 arquivos`,
+`lint ok: 11 arquivos`, typecheck e lint limpos.
+
+| Auditor | Veredito | Evidência desta passada |
+|---|---|---|
+| AUD-01 | PASSA | diff restrito a scripts, teste e docs; identidade visual intocada |
+| AUD-02 | PASSA | nenhuma tela alterada; saída e código de saída dos gates preservados e provados pela regressão |
+| AUD-03 | PASSA | interface dos gates inalterada, exercida em árvore temporária limpa e suja |
+| AUD-04 | PASSA | sem superfície de acessibilidade ou performance alterada; nenhuma dependência nova |
+| AUD-05 | PASSA | front-end e console intocados; nenhum padrão proibido novo |
+| AUD-06 | PASSA | TOCTOU eliminado por descritor único com fechamento em `finally`; suíte 51/51 verde |
+| AUD-07 | PASSA | gates ponta a ponta: limpo aprova, sujo reprova com saída 1 nos três defeitos exercidos |
+| AUD-08 | PASSA | recomendação oficial CodeQL/CWE-367 aplicada: descritor em vez de caminho entre checagem e uso |
+| AUD-09 | PASSA | grep cético sem checagem por caminho nos dois scripts e suíte completa rodada após a correção |
