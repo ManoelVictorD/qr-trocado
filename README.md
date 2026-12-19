@@ -4,6 +4,10 @@ Jogo em português brasileiro de inspeção do balcão: o golpista colou um QR P
 
 **Jogar:** https://manoelvictord.github.io/qr-trocado/
 
+## Captura de tela
+
+![Captura de tela da interface do projeto](tests/visual/baselines/desktop-1440x900.png)
+
 ## A dor real
 
 A Febraban (Federação Brasileira de Bancos) alertou em **outubro de 2026** para criminosos colando um QR Pix falso sobre o código verdadeiro de bares, restaurantes, feiras e estacionamentos — o chamado *quishing* físico. O cliente escaneia, paga achando que pagou a loja, e o dinheiro cai na conta do golpista. O buraco só aparece no fechamento do caixa, justamente no mês de maior venda do comércio.
