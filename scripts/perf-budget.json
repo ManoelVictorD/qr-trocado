@@ -2,6 +2,6 @@
  "paths": [
   "dist"
  ],
- "maxBytes": 460997,
- "nota": "medido 400867 bytes no nascimento 18/12/2026 +15% (ratchet A86)"
+ "maxBytes": 600903,
+ "nota": "medido 400867 bytes no nascimento 18/12/2026 +15% (ratchet A86); em 20/12/2026 teto acrescido só dos 139906 bytes das capturas do manifest (A125, só a tela de instalação carrega, a página não), margem preservada"
 }

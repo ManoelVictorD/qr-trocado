@@ -16,6 +16,13 @@ const ABAS: Array<{ id: Aba; rotulo: string }> = [
   { id: 'regras', rotulo: 'Regras e fontes' },
 ];
 
+// Deep link por hash (ESP-07/A125): o atalho do app instalado abre
+// direto na aba certa; hash desconhecido cai em Jogar.
+function abaDoHash(): Aba {
+  const id = window.location.hash.replace('#', '');
+  return ABAS.some((item) => item.id === id) ? (id as Aba) : 'jogar';
+}
+
 const DESCRICAO_FISICA: Record<string, string> = {
   'borda-descolando': 'a borda inferior do adesivo está levantando',
   'brilho-adesivo': 'o código brilha como adesivo novo sobre a placa fosca',
@@ -57,7 +64,12 @@ function QrDesenhado({ cena }: { cena: Cena }) {
 }
 
 export default function App() {
-  const [aba, setAba] = useState<Aba>('jogar');
+  const [aba, setAba] = useState<Aba>(() => abaDoHash());
+  useEffect(() => {
+    const aoMudarHash = () => setAba(abaDoHash());
+    window.addEventListener('hashchange', aoMudarHash);
+    return () => window.removeEventListener('hashchange', aoMudarHash);
+  }, []);
   const [fase, setFase] = useState<Fase>('inicio');
   const [nivelId, setNivelId] = useState(1);
   const [cenas, setCenas] = useState<Cena[]>([]);
