@@ -96,7 +96,7 @@ try {
       await page.getByRole('button', { name: /Nível 1/ }).click({ timeout: timeoutMs });
       await page.waitForTimeout(400);
       for (let i = 0; i < 8; i++) {
-        await page.getByRole('button', { name: /Bloquear — QR trocado/ }).click({ timeout: timeoutMs });
+        await page.getByRole('button', { name: /Bloquear, QR trocado/ }).click({ timeout: timeoutMs });
         await page.waitForTimeout(200);
         await page.getByRole('button', { name: i === 7 ? 'Ver o fechamento' : 'Próximo cliente' }).click({ timeout: timeoutMs });
         await page.waitForTimeout(200);
