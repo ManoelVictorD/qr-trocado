@@ -75,7 +75,7 @@ describe('QR Trocado — interface', () => {
     expect(screen.getByText(/não é um QR Pix real/)).toBeInTheDocument();
 
     for (let i = 0; i < 8; i++) {
-      await user.click(screen.getByRole('button', { name: /Bloquear — QR trocado/ }));
+      await user.click(screen.getByRole('button', { name: /Bloquear, QR trocado/ }));
       expect(screen.getByRole('status')).toBeInTheDocument();
       await user.click(
         screen.getByRole('button', { name: i === 7 ? 'Ver o fechamento' : 'Próximo cliente' }),
