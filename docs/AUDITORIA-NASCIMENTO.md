@@ -15,7 +15,7 @@ Gate de nascimento completo (piso dos 694 + design/QA visual + AUD-01–09 + esp
 - Cobertura v8 com threshold: linhas 99,52 / statements 98,76 / branches 96,15 / funções 98,46; piso travado 99/98/96/98.
 - Mutação dirigida: 7 mutantes, break 100% (workflow semanal + `npm run mutation`).
 - Axe: 0 violações em todos os impactos nos 3 viewports.
-- Regressão visual: baselines versionadas 1440×900, 768×1024, 390×844, olhadas no nascimento (desktop, tablet e celular sem sobreposição, corte ou overflow), tolerância 1% justificada.
+- Regressão visual: baselines versionadas 1440×900, 768×1024, 390×844, olhadas no nascimento (desktop, tablet e celular sem sobreposição, corte ou overflow), tolerância 1% justificada. Baselines atualizadas em 25/12/2026 após revisão visual das três capturas, que refletem o texto atual da interface sem travessão, sem sobreposição, corte ou overflow, com a tolerância de 1% inalterada.
 - Performance: dist medido 400.867 bytes, orçamento 460.997 (+15%).
 - Console silencioso provado jogando o nível 1 inteiro + 4 abas.
 - `innerHTML` zero em `src/` e proibido por lint; App.tsx 427 linhas (≤500 ideal); estados início/jogando/retorno/pausa/fim/vazio; `prefers-reduced-motion`.
