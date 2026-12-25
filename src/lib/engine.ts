@@ -347,7 +347,7 @@ export const RITUAL = [
   {
     passo: 'Conferir o recebedor',
     detalhe:
-      'Antes de abrir, escaneie o QR da placa com o seu celular e confira se o recebedor é exatamente a loja — nome e documento. Nome parecido não é o mesmo nome.',
+      'Antes de abrir, escaneie o QR da placa com o seu celular e confira se o recebedor é exatamente a loja, nome e documento. Nome parecido não é o mesmo nome.',
   },
   {
     passo: 'Testar um pagamento',

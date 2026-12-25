@@ -183,7 +183,7 @@ export default function App() {
           O golpista colou um QR Pix falso por cima do QR da loja. Você é quem confere o balcão:
           aprove o pagamento verdadeiro e bloqueie o trocado antes de a fila andar.
         </p>
-        <span className="selo-simulacao">Simulação de treino — nenhum QR aqui pode ser pago</span>
+        <span className="selo-simulacao">Simulação de treino, nenhum QR aqui pode ser pago</span>
       </header>
 
       <main aria-busy={carregando}>
@@ -220,7 +220,7 @@ export default function App() {
           <h2 id="escolha-turno">Escolha o turno</h2>
           <p>
             Em cada cena, olhe a placa no balcão e a tela do celular do cliente. Se o recebedor ou o
-            valor não baterem — ou a placa mostrar sinal de troca — bloqueie. Teclas: <strong>A</strong>{' '}
+            valor não baterem, ou a placa mostrar sinal de troca, bloqueie. Teclas: <strong>A</strong>{' '}
             aprova, <strong>B</strong> bloqueia, <strong>P</strong> pausa.
           </p>
           <div className="niveis">
@@ -240,7 +240,7 @@ export default function App() {
           <section className="balcao" aria-label="Cena do balcão">
             <div className="cena-topo">
               <p className="pedido">
-                <strong>{cena.cliente}</strong> pediu {cena.produto} —{' '}
+                <strong>{cena.cliente}</strong> pediu {cena.produto}, {' '}
                 <strong>{formatarReais(cena.valorCentavos)}</strong>
               </p>
               <span className={segundos <= 5 && fase === 'jogando' ? 'relogio urgente' : 'relogio'} aria-label={`${segundos} segundos restantes`}>
@@ -261,7 +261,7 @@ export default function App() {
                     className={cena.sinais.includes('lacre-rompido') ? 'lacre lacre-rompido' : 'lacre'}
                     aria-hidden="true"
                   />
-                  <p className="aviso-qr">Código desenhado para treino — não é um QR Pix real.</p>
+                  <p className="aviso-qr">Código desenhado para treino, não é um QR Pix real.</p>
                 </div>
                 {cena.distracao && <p className="distracao">{cena.distracao}</p>}
               </div>
@@ -301,7 +301,7 @@ export default function App() {
                     <small>É o QR da loja (tecla A)</small>
                   </button>
                   <button className="botao botao-bloquear" onClick={() => decidir('bloquear')}>
-                    Bloquear — QR trocado
+                    Bloquear, QR trocado
                     <small>Não deixa pagar (tecla B)</small>
                   </button>
                 </div>
@@ -348,8 +348,8 @@ export default function App() {
               {formatarReais(resumo.caixaCentavos)}
             </strong>
             {resumo.prejuizoCentavos > 0
-              ? ` — ${formatarReais(resumo.prejuizoCentavos)} foram para a conta do golpista.`
-              : ' — nada foi para a conta do golpista.'}
+              ? `, ${formatarReais(resumo.prejuizoCentavos)} foram para a conta do golpista.`
+              : ', nada foi para a conta do golpista.'}
           </p>
           <h3>Antes de abrir amanhã, o ritual</h3>
           <div className="ritual">
@@ -377,7 +377,7 @@ export default function App() {
           <h2 id="ritual-titulo">Ritual de abertura da loja</h2>
           <p>
             Três minutos antes de abrir evitam o mês inteiro de prejuízo. Faça nesta ordem, todos os
-            dias — e de novo depois de qualquer movimento estranho no balcão.
+            dias, e de novo depois de qualquer movimento estranho no balcão.
           </p>
           <div className="ritual">
             {RITUAL.map((passo, i) => (
@@ -462,7 +462,7 @@ export default function App() {
       )}
       </main>
       <footer className="rodape">
-        QR Trocado — treino gratuito de inspeção do balcão. Confira o recebedor, teste o pagamento,
+        QR Trocado, treino gratuito de inspeção do balcão. Confira o recebedor, teste o pagamento,
         lacre a placa.
       </footer>
     </div>
