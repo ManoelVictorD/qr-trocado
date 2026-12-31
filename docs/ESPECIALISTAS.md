@@ -69,3 +69,15 @@ Operacao: procedimento em [RUNBOOK.md](RUNBOOK.md) (ESP-20, 2026-12-23).
 ## ESP-01 Produto: passada de 27/12/2026
 
 Veredito ESP-01: PASSA nesta passada, amarrado ao HEAD base `cf1d99ca401d` relido no remoto antes da edição e ao commit filho direto desta passada, que contém este registro; o HEAD final publicado e o CI são conferidos no relatório do grupo H da passada de 27/12/2026 às 06:15. Aplicado em `docs/PRODUTO.md`, preservando tudo o que existia, as oito práticas: feature toggles com ciclo de vida, árvore de oportunidade e solução com North Star sem telemetria afirmada, Kano com 10 itens, 2 por classe nas classes obrigatória, desempenho, atrativa, indiferente e reversa, CD3 com 5 candidatos ordenados pela razão com valores estimados próprios do repo, pré-mortem com 5 causas com mitigação e dono, mapeamento de suposições em desejabilidade, viabilidade e factibilidade com teste mais barato, mapa de impacto de Gojko Adzic com ator, impacto, entregável e suposição, e teste de porta falsa com hipótese, limiar prévio, registro do resultado e retirada do artefato. Nenhum número, usuário, métrica ou amostra inventado; hipótese registrada como hipótese. Vereditos existentes das demais disciplinas preservados sem alteração.
+
+## Registro de 31/12/2026, práticas A200 no balcão do QR
+
+Base conferida: 692caa820dc20c51260e719e260f4a9f14aa1de7. Quem joga confere placa, recebedor e valor antes de a fila andar, e é dessa cena que saem os vereditos abaixo.
+
+- Desktop, ESP-08, N/A: procurei Electron e Tauri nos manifestos e janela própria no código; o jogo roda no navegador e no celular, sem janela desktop exibindo dado sensível para capturar.
+- IoT, ESP-09, N/A: nenhum aparelho, sensor ou canal de dispositivo existe neste jogo de balcão simulado.
+- SRE, ESP-10, PASSA: sintoma de fora é a cena não abrir ou não responder ao toque; por dentro, placar, caixa em centavos e console explicam a causa, conforme docs/SLO.md.
+- Ofensiva, ESP-11, N/A: sem cadastro, sem senha e sem recuperação; o placar local não responde sobre pessoa alguma.
+- AppSec, ESP-12, PASSA: docs/CODIFICACAO-SEGURA.md fixa as regras TypeScript do motor de cenas e o ESLint do repositório reprova a entrega fora do padrão.
+- Privacidade, ESP-13, N/A: nenhum operador trata dado pessoal; os QR desenhados não são pagáveis e nada sai do navegador.
+- QA, ESP-14, PASSA: tests/a200-especialistas.test.ts prova no MC/DC que QR falso e botão bloquear decidem o acerto de forma independente em avaliar.
