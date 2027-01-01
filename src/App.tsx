@@ -66,6 +66,10 @@ function QrDesenhado({ cena }: { cena: Cena }) {
 export default function App() {
   const [aba, setAba] = useState<Aba>(() => abaDoHash());
   useEffect(() => {
+    const rotulo = ABAS.find((item) => item.id === aba)?.rotulo ?? 'Jogar';
+    document.title = `${rotulo} | QR Trocado: reconheça o QR Pix falso`;
+  }, [aba]);
+  useEffect(() => {
     const aoMudarHash = () => setAba(abaDoHash());
     window.addEventListener('hashchange', aoMudarHash);
     return () => window.removeEventListener('hashchange', aoMudarHash);

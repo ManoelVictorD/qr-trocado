@@ -81,3 +81,29 @@ Base conferida: 692caa820dc20c51260e719e260f4a9f14aa1de7. Quem joga confere plac
 - AppSec, ESP-12, PASSA: docs/CODIFICACAO-SEGURA.md fixa as regras TypeScript do motor de cenas e o ESLint do repositório reprova a entrega fora do padrão.
 - Privacidade, ESP-13, N/A: nenhum operador trata dado pessoal; os QR desenhados não são pagáveis e nada sai do navegador.
 - QA, ESP-14, PASSA: tests/a200-especialistas.test.ts prova no MC/DC que QR falso e botão bloquear decidem o acerto de forma independente em avaliar.
+
+## ESP-15 a ESP-21 (2027-01-01)
+
+| Disciplina | Veredito |
+|---|---|
+| ESP-15 performance | N/A |
+| ESP-16 acessibilidade | PASSA |
+| ESP-17 código limpo | PASSA |
+| ESP-18 documentação e DX | PASSA |
+| ESP-19 release e supply chain | PASSA |
+| ESP-20 observabilidade | PASSA |
+| ESP-21 dados, ML e IA | N/A |
+
+Performance, ESP-15, N/A: varri HTML, componentes e CSS atrás de imagem de conteúdo e achei só o QR desenhado em SVG, ícones do manifesto e capturas de baseline; sem foto na página, srcset e sizes não têm onde morar.
+
+Acessibilidade, ESP-16, PASSA aplicada: as abas Jogar, Ritual de abertura, Recordes e Regras e fontes agora trocam o título da página junto com a vista, sem placar nem nome de quem joga no título.
+
+Código limpo, ESP-17, PASSA aplicada: o registro do service worker deixou de engolir a falha em silêncio e declara no lugar que offline é opcional; o arquivo ilegível do check-links também ganhou justificativa, e o armazenamento local já explicava a queda para memória.
+
+Documentação, ESP-18, PASSA aplicada: .env.example novo lista CHROME_PATH, CHROMIUM_EXECUTABLE e CI, separa BASE_URL e PROD do Vite e marca GITHUB_TOKEN como secret do Actions; o .gitignore já protegia .env e variantes com exceção do exemplo.
+
+Supply chain, ESP-19, PASSA conferida: dependency review só em pull request, fail-on-severity high e action fixada pelo SHA completo bbc44d14a204704ccc493733616cd1e93a0321ec, relido no workflow.
+
+Observabilidade, ESP-20, PASSA aplicada: docs/SLO.md ganhou o critério de chamado deste balcão, exigindo cena travada, conserto executável e dano visível juntos antes de interromper uma pessoa.
+
+Dados e IA, ESP-21, N/A: o golpista da cena é regra determinística com semente, sem treino, inferência, embedding ou biblioteca de modelo na busca executada; não há esquema de treino ou serviço para validar.
